@@ -20,3 +20,14 @@ Without a key the form tells visitors to email directly.
 
 ## Deploy
 Vercel: import the repo, add the env vars, point `seeh.company` DNS at Vercel.
+
+## Blog editor (/admin)
+Dr. Haider writes Insights posts at `https://seeh.company/admin`.
+
+One-time setup in Vercel:
+1. **Storage → Create → Blob** (access: Public) → connect it to this project. This adds `BLOB_READ_WRITE_TOKEN`.
+2. **Settings → Environment Variables**: add `ADMIN_PASSWORD` (his login password) and `ADMIN_SECRET` (32+ random characters, e.g. `openssl rand -base64 48`).
+3. Redeploy.
+
+Posts are stored as JSON in Blob (`posts/<slug>/…`), photos in `uploads/…`. Post HTML is sanitised on save.
+Published posts show on /insights within seconds (on-demand revalidation).

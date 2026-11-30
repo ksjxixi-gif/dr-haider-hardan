@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { insights } from '@/content/insights'
+import { getArticles } from '@/lib/articles'
 import { img } from '@/content/images'
 import { PageHero, Section } from '@/components/ui'
 import { Reveal } from '@/components/Reveal'
@@ -15,8 +15,10 @@ export const metadata: Metadata = {
 
 const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
-export default function Insights() {
-  const sorted = [...insights].sort((a, b) => b.date.localeCompare(a.date))
+export const revalidate = 300
+
+export default async function Insights() {
+  const sorted = await getArticles()
   return (
     <>
       <PageHero

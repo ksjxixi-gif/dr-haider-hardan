@@ -1,7 +1,12 @@
 import { Button } from '@/components/ui'
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
 
 export default function NotFound() {
   return (
+    <>
+    <Header />
+    <main id="main">
     <section className="bg-white">
       <div className="wrap py-32 text-center">
         <p className="eyebrow">404</p>
@@ -10,5 +15,8 @@ export default function NotFound() {
         <div className="mt-9"><Button href="/">Back to home</Button></div>
       </div>
     </section>
+    </main>
+    <Footer />
+    </>
   )
 }
