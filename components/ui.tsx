@@ -30,14 +30,14 @@ export function LogoMark({ light = false, size = 34 }: { light?: boolean; size?:
   )
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   const { isAr } = useLang()
   return (
     <span className="flex items-center gap-3">
       <LogoMark light={light} size={30} />
       <span className="leading-none">
         <span className={`block font-[family-name:Michroma] text-[21px] tracking-[0.04em] ${light ? 'text-white' : 'text-ink'}`}>SEEH</span>
-        <span className={`mt-1.5 block text-[10px] tracking-[0.04em] ${light ? 'text-white/70' : 'text-body'}`}>
+        <span className={`mt-1.5 text-[10px] tracking-[0.04em] ${compact ? 'hidden sm:block' : 'block'} ${light ? 'text-white/70' : 'text-body'}`}>
           {isAr ? siteAr.tagline : 'Sustainability, Entrepreneurship, Energy & Health'}
         </span>
       </span>

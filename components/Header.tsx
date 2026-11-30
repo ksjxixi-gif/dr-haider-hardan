@@ -38,9 +38,9 @@ export function Header() {
         scrolled || open ? 'bg-white shadow-[0_1px_0_#e3eaf3]' : 'bg-white shadow-[0_1px_0_#eef2f7]'
       }`}
     >
-      <div className="wrap flex h-full items-center justify-between gap-6">
+      <div className="wrap flex h-full items-center justify-between gap-3 sm:gap-6">
         <Link href="/" aria-label={isAr ? siteAr.header.homeLabel : 'SEEH home'} className="shrink-0">
-          <Logo />
+          <Logo compact />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={isAr ? 'القائمة الرئيسية' : 'Main'}>

@@ -18,10 +18,11 @@ const audienceIcons = [Coins, Factory, Handshake, FlaskConical]
 
 const mosaic = [
   { img: img.solarField, label: 'Solar & renewable energy', labelAr: 'الطاقة الشمسية والمتجددة', cls: 'col-span-6 row-span-2 sm:col-span-4' },
-  { img: img.ai, label: 'AI & technology', labelAr: 'الذكاء الاصطناعي والتقنية', cls: 'col-span-3 row-span-1 sm:col-span-2 sm:row-span-2' },
+  { img: img.ai, label: 'AI & technology', labelAr: 'الذكاء الاصطناعي والتقنية', cls: 'col-span-3 row-span-1 sm:col-span-2' },
+  { img: img.smartCity, label: 'Smart city & building', labelAr: 'المدن والمباني الذكية', cls: 'col-span-3 row-span-1 sm:col-span-2' },
   { img: img.healthyBowl, label: 'Healthy food', labelAr: 'الغذاء الصحي', cls: 'col-span-3 row-span-1 sm:col-span-2 sm:row-span-2' },
   { img: img.inventor, label: 'Invention & R&D', labelAr: 'الاختراع والبحث والتطوير', cls: 'col-span-3 row-span-1 sm:col-span-2 sm:row-span-2' },
-  { img: img.city, label: 'Business development', labelAr: 'تطوير الأعمال', cls: 'col-span-3 row-span-1 sm:col-span-2 sm:row-span-2' },
+  { img: img.city, label: 'Business development', labelAr: 'تطوير الأعمال', cls: 'col-span-6 row-span-1 sm:col-span-2 sm:row-span-2' },
 ]
 
 export default function Home() {
@@ -76,16 +77,29 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <div className="relative lg:col-span-7">
+          <figure className="relative lg:col-span-7">
             <HeroScene className="mx-auto aspect-square w-full max-w-[640px] lg:max-w-none" />
-          </div>
+            <figcaption className="mx-auto -mt-4 flex max-w-[560px] flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-body">
+              {[
+                ['bg-amber-500', isAr ? 'طاقة نظيفة: الشمس والرياح' : 'Clean energy: solar & wind'],
+                ['bg-brand', isAr ? 'ذكاء اصطناعي وبيانات' : 'AI & data'],
+                ['bg-teal-600', isAr ? 'مبانٍ ذكية' : 'Smart buildings'],
+                ['bg-green-500', isAr ? 'حياة صحية خضراء' : 'Green, healthy living'],
+              ].map(([c, t]) => (
+                <span key={t} className="inline-flex items-center gap-2">
+                  <span className={`h-2 w-2 rounded-full ${c}`} aria-hidden />
+                  {t}
+                </span>
+              ))}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       {/* ───────── FIELDS MOSAIC (images drift gently in place) ───────── */}
       <section className="bg-white pb-6 pt-10 md:pt-14">
         <div className="wrap">
-          <ul className="grid h-[460px] grid-cols-6 grid-rows-4 gap-2.5 sm:h-[560px] lg:h-[620px]">
+          <ul className="grid h-[600px] grid-cols-6 grid-rows-5 gap-2.5 sm:h-[560px] sm:grid-rows-4 lg:h-[620px]">
             {mosaic.map((m, i) => (
               <li key={m.label} className={`relative overflow-hidden rounded-lg border border-line bg-white ${m.cls}`}>
                 <Image
@@ -177,7 +191,7 @@ export default function Home() {
       <Section>
         <SectionHeader
           eyebrow={isAr ? 'مجالات عملنا' : 'What we work on'}
-          title={isAr ? 'خمسة مجالات. مهمة واحدة: قيمة مستدامة.' : 'Five fields. One mission: sustainable value.'}
+          title={isAr ? 'ستة مجالات. مهمة واحدة: قيمة مستدامة.' : 'Six fields. One mission: sustainable value.'}
           intro={isAr ? 'محفظة متنوعة عبر القطاعات التي تشكّل ملامح العقد القادم.' : 'A diversified portfolio across the sectors shaping the next decade.'}
           center
         />
@@ -185,7 +199,7 @@ export default function Home() {
           {sectors.map((s, i) => {
             const ar = sectorsAr[s.key]
             return (
-              <Reveal key={s.key} delay={(i % 3) * 80} className={i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}>
+              <Reveal key={s.key} delay={(i % 3) * 80} className="lg:col-span-2">
                 <article className="card group h-full overflow-hidden">
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image src={sectorImg[s.key].src} alt={sectorImg[s.key].alt} fill sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" className="card-img object-cover" />

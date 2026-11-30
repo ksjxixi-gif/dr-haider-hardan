@@ -131,14 +131,16 @@ export function InnovationContent() {
               </Reveal>
             )
           })}
-          <Reveal className="card flex flex-col justify-center p-8">
-            <h3 className="h3">{isAr ? 'مؤسسة بحثية أو جامعة؟' : 'Research institution or university?'}</h3>
-            <p className="mt-3 leading-7 text-body">
-              {isAr
-                ? 'نتعاون في الأبحاث التطبيقية والتحقق العلمي والتطوير المشترك.'
-                : 'We collaborate on applied research, validation and joint development.'}
-            </p>
-            <Link href="/contact?topic=research" className="btn btn-primary mt-6 self-start">
+          <Reveal className="card flex flex-col items-start justify-between gap-6 p-8 md:col-span-2 md:flex-row md:items-center lg:col-span-3">
+            <div>
+              <h3 className="h3">{isAr ? 'مؤسسة بحثية أو جامعة؟' : 'Research institution or university?'}</h3>
+              <p className="mt-2 leading-7 text-body">
+                {isAr
+                  ? 'نتعاون في الأبحاث التطبيقية والتحقق العلمي والتطوير المشترك.'
+                  : 'We collaborate on applied research, validation and joint development.'}
+              </p>
+            </div>
+            <Link href="/contact?topic=research" className="btn btn-primary shrink-0">
               {isAr ? 'اقترح تعاوناً' : 'Propose a collaboration'}
             </Link>
           </Reveal>

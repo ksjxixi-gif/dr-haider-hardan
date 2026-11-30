@@ -41,6 +41,12 @@ export const sectors = [
     body: 'Intelligent applications and new concepts for commercial, industrial and service use, including smart solutions for businesses and facilities.',
   },
   {
+    key: 'smartcity',
+    title: 'Smart Cities & Smart Buildings',
+    short: 'Smart City & Building',
+    body: 'Connected buildings and urban systems that use sensors, renewable energy and AI to cut consumption, run more efficiently and make cities better places to live.',
+  },
+  {
     key: 'health',
     title: 'Health & Healthy Nutrition',
     short: 'Health & Nutrition',
