@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-import type { Insight } from '@/content/insights'
+import type { Article } from '@/lib/article-types'
 import { site } from '@/content/site'
 import { img } from '@/content/images'
 import { insightsAr, siteAr } from '@/content/i18n'
@@ -13,7 +13,7 @@ import { useLang } from '@/components/LanguageProvider'
 const fmtDate = (d: string, isAr: boolean) =>
   new Date(d).toLocaleDateString(isAr ? 'ar-JO' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
-export function ArticleContent({ article: a }: { article: Insight }) {
+export function ArticleContent({ article: a }: { article: Article }) {
   const { isAr } = useLang()
   const ar = insightsAr[a.slug]
 
@@ -46,11 +46,18 @@ export function ArticleContent({ article: a }: { article: Insight }) {
       <div className="bg-white pb-24">
         {a.cover && (
           <div className="wrap max-w-[1000px] pt-12">
-            <Image src={a.cover.src} alt={coverAlt} width={a.cover.w} height={a.cover.h} priority sizes="(min-width:1000px) 1000px, 100vw" className="w-full rounded-xl" />
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl">
+              <Image src={a.cover.src} alt={coverAlt} fill priority sizes="(min-width:1000px) 1000px, 100vw" className="object-cover" />
+            </div>
           </div>
         )}
         <div className="prose-article wrap mt-12 max-w-[760px]">
-          {body.map((para, i) => (para.startsWith('## ') ? <h2 key={i}>{para.slice(3)}</h2> : <p key={i}>{para}</p>))}
+          {a.html ? (
+            // editor posts: HTML sanitised with an allow-list on save (lib/posts.ts → cleanHtml)
+            <div dangerouslySetInnerHTML={{ __html: a.html }} />
+          ) : (
+            body?.map((para, i) => (para.startsWith('## ') ? <h2 key={i}>{para.slice(3)}</h2> : <p key={i}>{para}</p>))
+          )}
           <div className="mt-14 flex flex-col gap-5 rounded-xl border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-semibold text-ink">{isAr ? 'أعجبك المقال؟ تابعنا للمزيد.' : 'Enjoyed this? Follow for more.'}</p>
             <SocialButtons />

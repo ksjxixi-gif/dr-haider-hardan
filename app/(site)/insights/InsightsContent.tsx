@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { insights } from '@/content/insights'
+import type { Article } from '@/lib/article-types'
 import { img } from '@/content/images'
 import { insightsAr } from '@/content/i18n'
 import { PageHero, Section } from '@/components/ui'
@@ -14,9 +14,8 @@ import { useLang } from '@/components/LanguageProvider'
 const fmtDate = (d: string, isAr: boolean) =>
   new Date(d).toLocaleDateString(isAr ? 'ar-JO' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
-export function InsightsContent() {
+export function InsightsContent({ articles: sorted }: { articles: Article[] }) {
   const { isAr } = useLang()
-  const sorted = [...insights].sort((a, b) => b.date.localeCompare(a.date))
 
   return (
     <>

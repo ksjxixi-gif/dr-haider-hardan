@@ -221,6 +221,48 @@ body {
     line-height: 1.85;
     margin-bottom: 1.4rem;
   }
+  .prose-article h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin: 2rem 0 0.75rem;
+  }
+  .prose-article ul,
+  .prose-article ol {
+    margin: 0 0 1.4rem 1.4rem;
+    color: #334155;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  .prose-article ul { list-style: disc; }
+  .prose-article ol { list-style: decimal; }
+  .prose-article li { margin-bottom: 0.4rem; }
+  .prose-article li p { margin: 0; }
+  .prose-article blockquote {
+    margin: 2rem 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--color-sun-2);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  .prose-article blockquote p { color: inherit; font-size: inherit; }
+  .prose-article a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-article img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 2rem 0;
+  }
+  .prose-article img.ProseMirror-selectednode {
+    outline: 3px solid var(--color-brand);
+  }
   .prose-article h2 {
     font-family: var(--font-display);
     font-weight: 600;
@@ -264,4 +306,17 @@ html[dir='rtl'] .rtl-flip {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover, a.card:hover, .card:hover .card-img, .group:hover .card-img { transform: none; }
+}
+
+/* mosaic: each photo drifts back and forth inside its tile */
+@keyframes drift {
+  0% { transform: scale(1.14) translate3d(-3.5%, -1.5%, 0); }
+  100% { transform: scale(1.14) translate3d(3.5%, 1.5%, 0); }
+}
+.drift {
+  animation: drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift { animation: none; transform: none; }
 }

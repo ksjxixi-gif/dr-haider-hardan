@@ -12,6 +12,7 @@ import { Reveal } from '@/components/Reveal'
 import { SectorIcon } from '@/components/SectorIcon'
 import { SocialButtons } from '@/components/icons'
 import { useLang } from '@/components/LanguageProvider'
+import { HeroScene } from '@/components/HeroDynamic'
 
 const audienceIcons = [Coins, Factory, Handshake, FlaskConical]
 
@@ -33,7 +34,7 @@ export default function Home() {
 
   return (
     <>
-      {/* ───────── HERO: copy + brand mosaic ───────── */}
+      {/* ───────── HERO: copy + 3D energy orb ───────── */}
       <section className="bg-white">
         <div className="wrap grid gap-12 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <Reveal className="flex flex-col lg:col-span-5">
@@ -75,19 +76,33 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <Reveal delay={120} className="lg:col-span-7">
-            <ul className="grid h-[460px] grid-cols-6 grid-rows-4 gap-2.5 sm:h-[560px] lg:h-full lg:min-h-[600px]">
-              {mosaic.map((m, i) => (
-                <li key={m.label} className={`group relative overflow-hidden rounded-lg border border-line bg-white ${m.cls}`}>
-                  <Image src={m.img.src} alt={m.img.alt} fill priority={i < 2} sizes="(min-width:1024px) 40vw, 90vw" className="card-img object-cover" />
-                  <span className="absolute bottom-2 start-2 flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-ink shadow-sm sm:bottom-2.5 sm:start-2.5 sm:gap-2 sm:px-2.5 sm:py-1.5 sm:text-[12.5px]">
-                    <span className="tabular-nums text-orange-600">0{i + 1}</span>
-                    {isAr ? m.labelAr : m.label}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <div className="relative lg:col-span-7">
+            <HeroScene className="mx-auto aspect-square w-full max-w-[640px] lg:max-w-none" />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── FIELDS MOSAIC (images drift gently in place) ───────── */}
+      <section className="bg-white pb-6 pt-10 md:pt-14">
+        <div className="wrap">
+          <ul className="grid h-[460px] grid-cols-6 grid-rows-4 gap-2.5 sm:h-[560px] lg:h-[620px]">
+            {mosaic.map((m, i) => (
+              <li key={m.label} className={`relative overflow-hidden rounded-lg border border-line bg-white ${m.cls}`}>
+                <Image
+                  src={m.img.src}
+                  alt={m.img.alt}
+                  fill
+                  sizes="(min-width:1024px) 50vw, 90vw"
+                  className="drift object-cover"
+                  style={{ animationDuration: `${14 + i * 3}s`, animationDelay: `-${i * 2.5}s` }}
+                />
+                <span className="absolute bottom-2 start-2 flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-ink shadow-sm sm:bottom-3 sm:start-3 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[13px]">
+                  <span className="tabular-nums text-orange-600">0{i + 1}</span>
+                  {isAr ? m.labelAr : m.label}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
