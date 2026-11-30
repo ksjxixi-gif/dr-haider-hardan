@@ -2,7 +2,12 @@ import type { Metadata, Viewport } from 'next'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/sora'
 import '@fontsource/michroma'
+import '@fontsource/ibm-plex-sans-arabic/400.css'
+import '@fontsource/ibm-plex-sans-arabic/500.css'
+import '@fontsource/ibm-plex-sans-arabic/600.css'
+import '@fontsource/ibm-plex-sans-arabic/700.css'
 import './globals.css'
+import { LanguageProvider } from '@/components/LanguageProvider'
 import { site } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -47,10 +52,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
-          Skip to content
-        </a>
-        {children}
+        <LanguageProvider>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+            Skip to content
+          </a>
+          {children}
+        </LanguageProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

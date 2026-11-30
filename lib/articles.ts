@@ -5,16 +5,8 @@ import { getPublishedPosts } from './posts'
 // One list of articles for the site: the built-in ones from content/insights.ts
 // plus everything published from the /admin editor (an editor post with the same slug wins).
 
-export type Article = {
-  slug: string
-  title: string
-  category: string
-  date: string
-  excerpt: string
-  cover: { src: string; alt: string } | null
-  body?: string[] // built-in articles
-  html?: string // editor articles (already sanitised on save)
-}
+export type { Article } from './article-types'
+import type { Article } from './article-types'
 
 export async function getArticles(): Promise<Article[]> {
   const cms: Article[] = (await getPublishedPosts()).map((p) => ({
