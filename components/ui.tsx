@@ -58,8 +58,8 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 type Tone = 'white' | 'soft' | 'navy'
 const toneCls: Record<Tone, string> = {
   white: 'bg-white',
-  soft: 'bg-soft',
-  navy: 'on-dark bg-navy-900 text-white',
+  soft: 'bg-white border-t border-line',
+  navy: 'bg-white border-t border-line',
 }
 export function Section({ children, tone = 'white', className = '', id }: { children: ReactNode; tone?: Tone; className?: string; id?: string }) {
   return (

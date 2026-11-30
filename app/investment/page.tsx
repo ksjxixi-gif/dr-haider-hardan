@@ -117,15 +117,15 @@ export default function Investment() {
         <SectionHeader eyebrow="Process" title="How an investment conversation works" center />
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ Icon, t, b }, i) => (
-            <Reveal as="li" key={t} delay={i * 80} className="rounded-xl border border-white/10 bg-white/5 p-7">
+            <Reveal as="li" key={t} delay={i * 80} className="card p-7">
               <div className="flex items-center justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-lg bg-white/10 text-amber-300">
+                <span className="grid h-12 w-12 place-items-center rounded-lg bg-orange-50 text-orange-600">
                   <Icon size={22} aria-hidden />
                 </span>
-                <span className="font-[family-name:var(--font-display)] text-3xl font-semibold text-white/15">0{i + 1}</span>
+                <span className="font-[family-name:var(--font-display)] text-3xl font-semibold text-slate-200">0{i + 1}</span>
               </div>
               <h3 className="h3 mt-6">{t}</h3>
-              <p className="mt-2 text-[15.5px] leading-7 text-slate-300">{b}</p>
+              <p className="mt-2 text-[15.5px] leading-7 text-body">{b}</p>
             </Reveal>
           ))}
         </ol>

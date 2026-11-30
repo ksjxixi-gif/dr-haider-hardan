@@ -30,21 +30,22 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
 
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-navy-900 text-white">
-        <Image src={im.src} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-navy-900/40" />
-        <div className="wrap relative py-16 md:py-24">
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white">
+      <section className="border-b border-line bg-white">
+        <div className="wrap py-12 md:py-16">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-body hover:text-ink">
             <ArrowLeft size={16} aria-hidden /> All projects
           </Link>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-brand">
               <SectorIcon sector={p.sector} plain size={16} /> {sector.title}
             </span>
             <StageBadge stage={p.stage} />
           </div>
           <h1 className="h1 mt-6 max-w-4xl !text-[clamp(2.2rem,5vw,3.8rem)]">{p.title}</h1>
           <p className="lead mt-5 max-w-2xl">{p.summary}</p>
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-xl md:aspect-[21/8]">
+            <Image src={im.src} alt={im.alt} fill priority sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" />
+          </div>
         </div>
       </section>
 
@@ -83,7 +84,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
 
           <aside className="h-fit lg:sticky lg:top-28">
             <div className="card overflow-hidden">
-              <div className="bg-navy-900 px-7 py-5 text-white">
+              <div className="border-b border-line px-7 py-5">
                 <p className="font-[family-name:var(--font-display)] text-lg font-semibold">Key facts</p>
               </div>
               <dl className="divide-y divide-line px-7">

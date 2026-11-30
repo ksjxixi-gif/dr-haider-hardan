@@ -9,7 +9,7 @@ import { site } from '@/content/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'Dr. Haider N. Hardan · SEEH, Sustainability, Entrepreneurship, Energy & Health', template: '%s · SEEH' },
+  title: { default: 'SEEH', template: '%s · SEEH' },
   description: site.description,
   openGraph: {
     type: 'website',

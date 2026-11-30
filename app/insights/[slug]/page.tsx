@@ -31,19 +31,19 @@ export default async function Article({ params }: PageProps<'/insights/[slug]'>)
 
   return (
     <article>
-      <header className="on-dark bg-navy-900 text-white">
+      <header className="border-b border-line bg-white">
         <div className="wrap max-w-[880px] py-14 md:py-20">
-          <Link href="/insights" className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white">
+          <Link href="/insights" className="inline-flex items-center gap-2 text-sm font-medium text-body hover:text-ink">
             <ArrowLeft size={16} aria-hidden /> All insights
           </Link>
-          <p className="mt-8 inline-block rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-sky-300">{a.category}</p>
+          <p className="mt-8 inline-block rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-brand">{a.category}</p>
           <h1 className="h1 mt-5 !text-[clamp(2rem,4.6vw,3.4rem)]">{a.title}</h1>
           <p className="lead mt-5">{a.excerpt}</p>
           <div className="mt-8 flex items-center gap-3">
             <Image src={img.portrait.src} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover object-top" />
             <div className="text-sm leading-tight">
               <p className="font-semibold">{site.founder}</p>
-              <p className="text-white/70">{fmtDate(a.date)}</p>
+              <p className="text-body">{fmtDate(a.date)}</p>
             </div>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default async function Article({ params }: PageProps<'/insights/[slug]'>)
         )}
         <div className="prose-article wrap mt-12 max-w-[760px]">
           {a.body.map((para, i) => (para.startsWith('## ') ? <h2 key={i}>{para.slice(3)}</h2> : <p key={i}>{para}</p>))}
-          <div className="mt-14 flex flex-col gap-5 rounded-xl bg-soft p-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-14 flex flex-col gap-5 rounded-xl border border-line p-7 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-semibold">Enjoyed this? Follow for more.</p>
             <SocialButtons />
           </div>

@@ -8,6 +8,7 @@ import { Button, CtaBand, Section, SectionHeader, StageBadge, TextLink } from '@
 import { Reveal } from '@/components/Reveal'
 import { SectorIcon } from '@/components/SectorIcon'
 import { SocialButtons } from '@/components/icons'
+import { HeroScene } from '@/components/HeroDynamic'
 
 const audienceIcons = [Coins, Factory, Handshake, FlaskConical]
 
@@ -54,19 +55,33 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <Reveal delay={120} className="lg:col-span-7">
-            <ul className="grid h-[460px] grid-cols-6 grid-rows-4 gap-2.5 sm:h-[560px] lg:h-full lg:min-h-[600px]">
-              {mosaic.map((m, i) => (
-                <li key={m.label} className={`group relative overflow-hidden rounded-lg bg-soft ${m.cls}`}>
-                  <Image src={m.img.src} alt={m.img.alt} fill priority={i < 2} sizes="(min-width:1024px) 40vw, 90vw" className="card-img object-cover" />
-                  <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] sm:bottom-2.5 sm:left-2.5 sm:gap-2 sm:px-2.5 sm:py-1.5 sm:text-[12.5px] font-semibold text-ink shadow-sm">
-                    <span className="tabular-nums text-orange-600">0{i + 1}</span>
-                    {m.label}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <div className="relative lg:col-span-7">
+            <HeroScene className="mx-auto aspect-square w-full max-w-[640px] lg:max-w-none" />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── FIELDS MOSAIC (images drift gently in place) ───────── */}
+      <section className="bg-white pb-6 pt-10 md:pt-14">
+        <div className="wrap">
+          <ul className="grid h-[460px] grid-cols-6 grid-rows-4 gap-2.5 sm:h-[560px] lg:h-[620px]">
+            {mosaic.map((m, i) => (
+              <li key={m.label} className={`relative overflow-hidden rounded-lg bg-soft ${m.cls}`}>
+                <Image
+                  src={m.img.src}
+                  alt={m.img.alt}
+                  fill
+                  sizes="(min-width:1024px) 50vw, 90vw"
+                  className="drift object-cover"
+                  style={{ animationDuration: `${14 + i * 3}s`, animationDelay: `-${i * 2.5}s` }}
+                />
+                <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-ink shadow-sm sm:bottom-3 sm:left-3 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[13px]">
+                  <span className="tabular-nums text-orange-600">0{i + 1}</span>
+                  {m.label}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -142,17 +157,17 @@ export default function Home() {
       <Section tone="navy" className="overflow-hidden">
         <div className="grid items-center gap-12 lg:grid-cols-[420px_1fr] lg:gap-20">
           <Reveal className="mx-auto w-full max-w-[420px]">
-            <div className="relative overflow-hidden rounded-xl ring-1 ring-white/15">
+            <div className="relative overflow-hidden rounded-xl">
               <Image src={img.portrait.src} alt={img.portrait.alt} width={440} height={680} sizes="(min-width:1024px) 420px, 90vw" className="aspect-[4/5] w-full object-cover object-top" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-6 pt-16">
-                <p className="font-[family-name:var(--font-display)] text-xl font-semibold">{site.founder}</p>
-                <p className="text-sm text-white/75">Founder · {site.location}</p>
+                <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">{site.founder}</p>
+                <p className="text-sm text-white/80">Founder · {site.location}</p>
               </div>
             </div>
           </Reveal>
           <Reveal delay={120}>
             <p className="eyebrow">Meet the founder</p>
-            <Quote size={40} className="mt-6 text-amber-400" aria-hidden />
+            <Quote size={40} className="mt-6 text-orange-500" aria-hidden />
             <blockquote className="mt-4 font-[family-name:var(--font-display)] text-[clamp(1.5rem,2.6vw,2.15rem)] font-medium leading-snug tracking-[-0.02em]">
               Real growth doesn’t come from competing in crowded markets. It comes from creating new ones, and from partners who see
               the opportunity early.
@@ -162,8 +177,8 @@ export default function Home() {
               energy, artificial intelligence and healthy nutrition.
             </p>
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
-              <Button href="/about" kind="glass">Read his story</Button>
-              <SocialButtons dark />
+              <Button href="/about">Read his story</Button>
+              <SocialButtons />
             </div>
           </Reveal>
         </div>

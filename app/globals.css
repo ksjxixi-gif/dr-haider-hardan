@@ -245,3 +245,16 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover, a.card:hover, .card:hover .card-img, .group:hover .card-img { transform: none; }
 }
+
+/* mosaic: each photo drifts back and forth inside its tile */
+@keyframes drift {
+  0% { transform: scale(1.14) translate3d(-3.5%, -1.5%, 0); }
+  100% { transform: scale(1.14) translate3d(3.5%, 1.5%, 0); }
+}
+.drift {
+  animation: drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift { animation: none; transform: none; }
+}
