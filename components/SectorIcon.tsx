@@ -1,9 +1,10 @@
-import { BrainCircuit, Leaf, Lightbulb, Sun, TrendingUp } from 'lucide-react'
+import { BrainCircuit, Building2, Leaf, Lightbulb, Sun, TrendingUp } from 'lucide-react'
 import type { SectorKey } from '@/content/site'
 
 const map = {
   energy: { Icon: Sun, fg: '#d97706', bg: '#fef3c7' },
   ai: { Icon: BrainCircuit, fg: '#1673e6', bg: '#dbeafe' },
+  smartcity: { Icon: Building2, fg: '#0d9488', bg: '#ccfbf1' },
   health: { Icon: Leaf, fg: '#16a34a', bg: '#dcfce7' },
   inventions: { Icon: Lightbulb, fg: '#ea580c', bg: '#ffedd5' },
   business: { Icon: TrendingUp, fg: '#0891b2', bg: '#cffafe' },

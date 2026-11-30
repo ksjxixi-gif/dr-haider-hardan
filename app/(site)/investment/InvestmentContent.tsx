@@ -13,7 +13,7 @@ import { useLang } from '@/components/LanguageProvider'
 
 const why = [
   { Icon: Rocket, t: 'Early access', tAr: 'وصول مبكر', b: 'Enter at the idea and research stage, where the upside is greatest.', bAr: 'ادخل في مرحلة الفكرة والبحث، حيث تكون فرص العائد هي الأكبر.' },
-  { Icon: Layers, t: 'Diversified pipeline', tAr: 'محفظة مشاريع متنوعة', b: 'Several projects across five growing sectors, not a single bet.', bAr: 'عدة مشاريع عبر خمسة قطاعات نامية، لا رهان واحد فقط.' },
+  { Icon: Layers, t: 'Diversified pipeline', tAr: 'محفظة مشاريع متنوعة', b: 'Several projects across six growing sectors, not a single bet.', bAr: 'عدة مشاريع عبر ستة قطاعات نامية، لا رهان واحد فقط.' },
   { Icon: ShieldCheck, t: 'IP first', tAr: 'الملكية الفكرية أولاً', b: 'Inventions are protected before they are commercialised.', bAr: 'تُحمى الاختراعات قبل تسويقها تجارياً.' },
   { Icon: Globe2, t: 'Global markets', tAr: 'أسواق عالمية', b: 'Designed for Jordan, the wider region and international scale.', bAr: 'مصممة للأردن والمنطقة الأوسع والتوسع الدولي.' },
 ]

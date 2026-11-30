@@ -21,12 +21,14 @@ export const img = {
   engineerLab: stock('engineer-lab', 1600, 1067, 'Engineer working in a technology lab'),
   inventor: stock('inventor-sketch', 1600, 1067, 'Inventor sketching product designs'),
   city: stock('city', 1600, 1067, 'Modern glass office towers'),
+  smartCity: stock('smart-city', 1600, 900, 'A connected city lit up at dusk'),
   portrait: { src: '/images/haider-portrait-v2.webp', w: 385, h: 600, alt: 'Portrait of Dr. Haider N. Hardan' },
 } satisfies Record<string, Img>
 
 export const sectorImg = {
   energy: img.solarField,
   ai: img.ai,
+  smartcity: img.smartCity,
   health: img.healthyBowl,
   inventions: img.inventor,
   business: img.city,
