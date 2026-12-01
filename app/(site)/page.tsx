@@ -12,6 +12,7 @@ import { Reveal } from '@/components/Reveal'
 import { SectorIcon } from '@/components/SectorIcon'
 import { SocialButtons } from '@/components/icons'
 import { useLang } from '@/components/LanguageProvider'
+import { HeroPanels } from '@/components/HeroPanels'
 
 const audienceIcons = [Coins, Factory, Handshake, FlaskConical]
 
@@ -34,7 +35,7 @@ export default function Home() {
 
   return (
     <>
-      {/* ───────── HERO: copy + starfield, then atom (client-supplied images, shown as-is) ───────── */}
+      {/* ───────── HERO: copy + starfield, then atom (animated starfield, then animated atom) ───────── */}
       <section className="bg-white">
         <div className="wrap grid gap-12 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <Reveal className="flex flex-col lg:col-span-5">
@@ -76,25 +77,8 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <div className="flex flex-col gap-5 lg:col-span-7">
-            <Image
-              src="/images/hero-starfield.webp"
-              alt=""
-              width={900}
-              height={420}
-              priority
-              unoptimized
-              className="w-full rounded-xl"
-            />
-            <Image
-              src="/images/hero-atom.webp"
-              alt=""
-              width={600}
-              height={600}
-              priority
-              unoptimized
-              className="mx-auto w-full max-w-[600px] rounded-xl"
-            />
+          <div className="lg:col-span-7">
+            <HeroPanels />
           </div>
         </div>
       </section>
