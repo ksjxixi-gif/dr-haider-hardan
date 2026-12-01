@@ -12,9 +12,22 @@ const AtomPanel = dynamic(() => import('./AtomPanel').then((m) => m.AtomPanel), 
 export function HeroPanels() {
   return (
     <div className="flex flex-col gap-5">
-      {/* Client's starfield, shown as-is. To use the animated GIF: put it at public/images/hero-starfield.gif and change src below. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/hero-starfield.webp" alt="" width={900} height={420} className="block aspect-[900/420] w-full rounded-xl bg-[#0a0a0a] object-cover" />
+      {/* Client's animated starfield (from public/images/hero-starfield.gif), encoded to video so it loads ~4x lighter; looks identical. */}
+      <video
+        className="block aspect-[900/420] w-full rounded-xl bg-[#0a0a0a] object-cover"
+        width={900}
+        height={420}
+        poster="/images/hero-starfield.webp"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src="/images/hero-starfield.webm" type="video/webm" />
+        <source src="/images/hero-starfield.mp4" type="video/mp4" />
+      </video>
       <AtomPanel className="mx-auto aspect-square w-full max-w-[600px] rounded-xl" />
     </div>
   )
