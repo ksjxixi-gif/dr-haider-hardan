@@ -7,7 +7,7 @@ import { img } from '@/content/images'
 import { siteAr } from '@/content/i18n'
 import { PageHero } from '@/components/ui'
 import { ContactForm } from '@/components/ContactForm'
-import { socialLinks } from '@/components/icons'
+import { socialGroupLabel, socialLinks } from '@/components/icons'
 import { useLang } from '@/components/LanguageProvider'
 
 export function ContactContent() {
@@ -74,15 +74,22 @@ export function ContactContent() {
 
             <div className="card p-7">
               <h2 className="h3">{isAr ? 'تابعنا' : 'Follow'}</h2>
-              <ul className="mt-4 divide-y divide-line">
-                {socialLinks.map(({ href, label, handle, Icon }) => (
-                  <li key={label}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-3 hover:text-brand">
-                      <Icon size={18} /> <span className="font-medium">{label}</span> <span className="ms-auto text-sm text-body">{handle}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              {(['pro', 'personal'] as const).map((g) => (
+                <div key={g} className="mt-5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-body">{socialGroupLabel(g, isAr)}</p>
+                  <ul className="mt-1 divide-y divide-line">
+                    {socialLinks
+                      .filter((l) => l.group === g)
+                      .map(({ href, label, handle, Icon }) => (
+                        <li key={label}>
+                          <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-3 hover:text-brand">
+                            <Icon size={18} /> <span className="font-medium">{label}</span> <span className="ms-auto text-sm text-body">{handle}</span>
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             <div className="card flex gap-4 p-7 text-ink">

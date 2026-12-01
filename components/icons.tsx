@@ -1,4 +1,7 @@
+'use client'
+
 import { site } from '@/content/site'
+import { useLang } from './LanguageProvider'
 export function LinkedInIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -34,30 +37,52 @@ export function FacebookIcon({ size = 16 }: { size?: number }) {
 }
 
 
+export type SocialGroup = 'pro' | 'personal'
+
 export const socialLinks = [
-  { href: site.socials.linkedin, label: 'LinkedIn', handle: 'Dr. Haider N. Hardan', Icon: LinkedInIcon },
-  { href: site.socials.x, label: 'X', handle: '@DrHaiderHardan1', Icon: XIcon },
-  { href: site.socials.instagram, label: 'Instagram', handle: '@drhaiderhardan', Icon: InstagramIcon },
-  { href: site.socials.facebook, label: 'Facebook', handle: 'Dr. Haider Hardan', Icon: FacebookIcon },
+  { href: site.socials.linkedin, label: 'LinkedIn', handle: 'Dr. Haider N. Hardan', Icon: LinkedInIcon, group: 'pro' as SocialGroup },
+  { href: site.socials.x, label: 'X', handle: '@DrHaiderHardan1', Icon: XIcon, group: 'pro' as SocialGroup },
+  { href: site.socials.instagram, label: 'Instagram', handle: '@drhaiderhardan', Icon: InstagramIcon, group: 'personal' as SocialGroup },
+  { href: site.socials.facebook, label: 'Facebook', handle: 'Dr. Haider Hardan', Icon: FacebookIcon, group: 'personal' as SocialGroup },
 ]
 
+export const socialGroupLabel = (g: SocialGroup, isAr: boolean) =>
+  g === 'pro'
+    ? isAr
+      ? 'الحسابات المهنية'
+      : 'Professional'
+    : isAr
+      ? 'حسابات د. حيدر الشخصية وعيادة الأسنان'
+      : 'Dr. Haider’s personal & dental practice'
+
+/** Social links, split into the professional (SEEH / business) and personal + dental-practice accounts. */
 export function SocialButtons({ dark = false, withLabel = false }: { dark?: boolean; withLabel?: boolean }) {
+  const { isAr } = useLang()
   return (
-    <div className="flex flex-wrap gap-2.5">
-      {socialLinks.map(({ href, label, Icon }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={withLabel ? undefined : label}
-          className={`flex h-11 items-center justify-center gap-2.5 rounded-full text-sm font-medium transition-colors ${withLabel ? 'px-4' : 'w-11'} ${
-            dark ? 'bg-white/10 text-white hover:bg-white/20' : 'border border-line bg-white text-ink hover:border-brand hover:text-brand'
-          }`}
-        >
-          <Icon size={17} />
-          {withLabel && label}
-        </a>
+    <div className="flex flex-wrap gap-x-6 gap-y-4">
+      {(['pro', 'personal'] as SocialGroup[]).map((g) => (
+        <div key={g}>
+          <p className={`mb-2 text-xs font-medium ${dark ? 'text-white/70' : 'text-body'}`}>{socialGroupLabel(g, isAr)}</p>
+          <div className="flex flex-wrap gap-2.5">
+            {socialLinks
+              .filter((l) => l.group === g)
+              .map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={withLabel ? undefined : `${label} (${socialGroupLabel(g, isAr)})`}
+                  className={`flex h-11 items-center justify-center gap-2.5 rounded-full text-sm font-medium transition-colors ${withLabel ? 'px-4' : 'w-11'} ${
+                    dark ? 'bg-white/10 text-white hover:bg-white/20' : 'border border-line bg-white text-ink hover:border-brand hover:text-brand'
+                  }`}
+                >
+                  <Icon size={17} />
+                  {withLabel && label}
+                </a>
+              ))}
+          </div>
+        </div>
       ))}
     </div>
   )
