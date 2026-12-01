@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { SIGNATURE } from './signature-points'
 
 /**
  * SEEH hero figure, in two acts:
@@ -13,7 +14,10 @@ import * as THREE from 'three'
 
 const ORANGE = 0xe8773a
 const INTRO = 1.6 // seconds of warp
+const SIGN = 2.0 // seconds for the signature to form
 const BUILD = 2.2 // seconds for the atom to assemble
+const SIGN_START = 0.5
+const ATOM_START = SIGN_START + SIGN - 0.3
 
 const starVertex = /* glsl */ `
 uniform float uTime; uniform float uWarp; uniform float uPixelRatio;
@@ -35,6 +39,22 @@ void main(){
   float d=length(gl_PointCoord-0.5);
   if(d>0.5) discard;
   gl_FragColor=vec4(vColor, vAlpha*smoothstep(0.5,0.15,d));
+}`
+
+const sigVertex = /* glsl */ `
+uniform float uTime; uniform float uProgress; uniform float uPixelRatio;
+attribute vec3 aStart; attribute float aSeed; attribute vec3 aColor;
+varying vec3 vColor; varying float vAlpha;
+void main(){
+  float k=clamp((uProgress-aSeed*0.35)/0.65,0.0,1.0);
+  k=1.0-pow(1.0-k,3.0);
+  vec3 p=mix(aStart,position,k);
+  // settled shimmer
+  p.xy+=vec2(sin(uTime*1.3+aSeed*60.0),cos(uTime*1.1+aSeed*40.0))*0.012*k;
+  vec4 mv=modelViewMatrix*vec4(p,1.0);
+  gl_Position=projectionMatrix*mv;
+  gl_PointSize=(2.4+aSeed*1.8)*uPixelRatio*(10.0/-mv.z);
+  vColor=aColor; vAlpha=(0.55+0.45*sin(uTime*(1.5+aSeed*3.0)+aSeed*30.0)*0.5+0.25)*(0.3+0.7*k);
 }`
 
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3)
@@ -91,9 +111,41 @@ export function HeroScene({ className = '' }: { className?: string }) {
     )
     scene.add(stars)
 
+    // ── 1b. signature made of stars
+    const SIG_N = SIGNATURE.length / 2
+    const SIG_W = 4.9
+    const sigPos = new Float32Array(SIG_N * 3)
+    const sigStart = new Float32Array(SIG_N * 3)
+    const sigSeed = new Float32Array(SIG_N)
+    const sigCol = new Float32Array(SIG_N * 3)
+    const orange = new THREE.Color(0xe8773a)
+    for (let i = 0; i < SIG_N; i++) {
+      sigPos.set([SIGNATURE[i * 2] * (SIG_W / 2), SIGNATURE[i * 2 + 1] * (SIG_W / 2), 0], i * 3)
+      sigStart.set([(Math.random() - 0.5) * 30, (Math.random() - 0.5) * 22, -6 - Math.random() * 20], i * 3)
+      sigSeed[i] = Math.random()
+      const c = Math.random() < 0.12 ? orange : white
+      sigCol.set([c.r, c.g, c.b], i * 3)
+    }
+    const sigGeo = new THREE.BufferGeometry()
+    sigGeo.setAttribute('position', new THREE.BufferAttribute(sigPos, 3))
+    sigGeo.setAttribute('aStart', new THREE.BufferAttribute(sigStart, 3))
+    sigGeo.setAttribute('aSeed', new THREE.BufferAttribute(sigSeed, 1))
+    sigGeo.setAttribute('aColor', new THREE.BufferAttribute(sigCol, 3))
+    const sigUniforms = { uTime: { value: 0 }, uProgress: { value: 0 }, uPixelRatio: { value: dpr } }
+    const signature = new THREE.Points(
+      sigGeo,
+      new THREE.ShaderMaterial({ uniforms: sigUniforms, vertexShader: sigVertex, fragmentShader: starFragment, transparent: true, depthWrite: false }),
+    )
+    signature.frustumCulled = false
+    scene.add(signature)
+
     // ── 2. atom
+    const atomHolder = new THREE.Group()
+    atomHolder.position.y = -0.7
+    atomHolder.scale.setScalar(0.95)
+    scene.add(atomHolder)
     const atom = new THREE.Group()
-    scene.add(atom)
+    atomHolder.add(atom)
 
     const nucleus = new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 48), new THREE.MeshBasicMaterial({ color: 0xeeeeee }))
     atom.add(nucleus)
@@ -158,7 +210,8 @@ export function HeroScene({ className = '' }: { className?: string }) {
       if (!w || !h) return
       renderer.setSize(w, h)
       camera.aspect = w / h
-      camera.position.z = w / h < 0.9 ? 11 : 9
+      camera.position.z = w / h < 0.9 ? 12 : 10
+      signature.position.set(-0.1, 2.35, 0)
       camera.updateProjectionMatrix()
     }
     const ro = new ResizeObserver(resize)
@@ -183,6 +236,7 @@ export function HeroScene({ className = '' }: { className?: string }) {
 
     if (reduceMotion) {
       starUniforms.uWarp.value = 0
+      sigUniforms.uProgress.value = 1
       atom.rotation.set(0.15, -0.3, 0)
       setBuild(1)
       render()
@@ -201,7 +255,9 @@ export function HeroScene({ className = '' }: { className?: string }) {
         starUniforms.uWarp.value = 1 - easeOut(started / INTRO)
         stars.rotation.z += dt * 0.004
         // act 2: atom assembles after the warp
-        const k = Math.min(Math.max((started - INTRO * 0.75) / BUILD, 0), 1)
+        sigUniforms.uTime.value = t
+        sigUniforms.uProgress.value = Math.min(Math.max((started - SIGN_START) / SIGN, 0), 1)
+        const k = Math.min(Math.max((started - ATOM_START) / BUILD, 0), 1)
         if (k < 1) setBuild(k)
         else
           for (const o of orbits)
@@ -216,6 +272,8 @@ export function HeroScene({ className = '' }: { className?: string }) {
         atom.rotation.x += (0.15 + target.y - atom.rotation.x) * 0.04
         stars.position.x += (-target.x * 0.8 - stars.position.x) * 0.03
         stars.position.y += (target.y * 0.6 - stars.position.y) * 0.03
+        signature.rotation.y += (target.x * 0.25 - signature.rotation.y) * 0.04
+        signature.rotation.x += (target.y * 0.2 - signature.rotation.x) * 0.04
         render()
       }
       tick()
