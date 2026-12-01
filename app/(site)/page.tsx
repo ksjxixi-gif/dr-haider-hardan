@@ -35,7 +35,7 @@ export default function Home() {
 
   return (
     <>
-      {/* ───────── HERO: copy + 3D energy orb ───────── */}
+      {/* ───────── HERO: copy + starfield → atom ───────── */}
       <section className="bg-white">
         <div className="wrap grid gap-12 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <Reveal className="flex flex-col lg:col-span-5">
@@ -79,19 +79,6 @@ export default function Home() {
 
           <figure className="relative lg:col-span-7">
             <HeroScene className="mx-auto aspect-square w-full max-w-[640px] lg:max-w-none" />
-            <figcaption className="mx-auto -mt-4 flex max-w-[560px] flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-body">
-              {[
-                ['bg-amber-500', isAr ? 'طاقة نظيفة: الشمس والرياح' : 'Clean energy: solar & wind'],
-                ['bg-brand', isAr ? 'ذكاء اصطناعي وبيانات' : 'AI & data'],
-                ['bg-teal-600', isAr ? 'مبانٍ ذكية' : 'Smart buildings'],
-                ['bg-green-500', isAr ? 'حياة صحية خضراء' : 'Green, healthy living'],
-              ].map(([c, t]) => (
-                <span key={t} className="inline-flex items-center gap-2">
-                  <span className={`h-2 w-2 rounded-full ${c}`} aria-hidden />
-                  {t}
-                </span>
-              ))}
-            </figcaption>
           </figure>
         </div>
       </section>
